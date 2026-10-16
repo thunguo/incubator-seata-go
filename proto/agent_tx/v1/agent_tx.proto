@@ -1,0 +1,276 @@
+// Licensed to the Apache Software Foundation (ASF) under one or more
+// contributor license agreements.  See the NOTICE file distributed with
+// this work for additional information regarding copyright ownership.
+// The ASF licenses this file to You under the Apache License, Version 2.0
+// (the "License"); you may not use this file except in compliance with
+// the License.  You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package seata.agent.tx.v1;
+
+option go_package = "seata.apache.org/seata-go/v2/pkg/agent/grpcserver/pb;agenttxpb";
+
+service AgentTransactionService {
+  // 1. Global transaction lifecycle.
+  rpc BeginTransaction(BeginTransactionRequest) returns (BeginTransactionResponse);
+  rpc RenewTransactionLease(RenewLeaseRequest) returns (RenewLeaseResponse);
+  rpc CommitTransaction(CommitTransactionRequest) returns (CommitTransactionResponse);
+  rpc RollbackTransaction(RollbackTransactionRequest) returns (RollbackTransactionResponse);
+
+  // 2. Phase-one tool interception and execution reporting.
+  rpc InterceptToolPreExecute(ToolPreExecuteRequest) returns (ToolPreExecuteResponse);
+  rpc ReportToolPostExecute(ToolPostExecuteRequest) returns (ToolPostExecuteResponse);
+
+  // 3. Transparent L1 SQL AT execution.
+  rpc ExecuteTransactionalSQL(TransactionalSQLRequest) returns (TransactionalSQLResponse);
+
+  // 4. Execution continuity: bind security validation claims.
+  rpc RegisterSecurityClaim(RegisterClaimRequest) returns (RegisterClaimResponse);
+
+  // 5. Persistent bidirectional callbacks for Python L2 compensation and L3 confirmation.
+  rpc EstablishCallbackStream(stream WorkerCallbackResponse) returns (stream SidecarCallbackCommand);
+
+  // 6. Control-plane inspection and human approval.
+  rpc ListTransactions(ListTransactionsRequest) returns (ListTransactionsResponse);
+  rpc ResolveStagedApproval(ResolveApprovalRequest) returns (ResolveApprovalResponse);
+  rpc ReplayDeadLetterBranch(ReplayDLQRequest) returns (ReplayDLQResponse);
+}
+
+enum SideEffectLevel {
+  SIDE_EFFECT_LEVEL_UNSPECIFIED = 0;
+  SIDE_EFFECT_LEVEL_L0_READ_ONLY = 1;
+  SIDE_EFFECT_LEVEL_L1_SQL_AT = 2;
+  SIDE_EFFECT_LEVEL_L2_SAGA_API = 3;
+  SIDE_EFFECT_LEVEL_L2_SANDBOX_COW = 4;
+  SIDE_EFFECT_LEVEL_L3_DEFERRED_TCC = 5;
+}
+
+enum PreExecuteDecision {
+  PRE_EXECUTE_DECISION_UNSPECIFIED = 0;
+  PRE_EXECUTE_DECISION_PROCEED = 1;
+  PRE_EXECUTE_DECISION_STAGED_MOCK = 2;
+  PRE_EXECUTE_DECISION_CACHED_IDEMPOTENT = 3;
+  PRE_EXECUTE_DECISION_DENIED_POLICY = 4;
+  PRE_EXECUTE_DECISION_DENIED_SUSPENDED = 5;
+  PRE_EXECUTE_DECISION_DENIED_LOCK_CONFLICT = 6;
+}
+
+message BeginTransactionRequest {
+  string session_id = 1;
+  string transaction_name = 2;
+  int32 timeout_ms = 3;
+  int32 context_message_index = 4;
+  map<string, string> metadata = 5;
+}
+
+message BeginTransactionResponse {
+  string xid = 1;
+  int64 started_at_unix_ms = 2;
+  int64 deadline_unix_ms = 3;
+}
+
+message RenewLeaseRequest {
+  string xid = 1;
+  int32 extend_ms = 2;
+}
+
+message RenewLeaseResponse {
+  bool renewed = 1;
+  int64 new_deadline_unix_ms = 2;
+}
+
+message ToolPreExecuteRequest {
+  string xid = 1;
+  string session_id = 2;
+  int32 step_index = 3;
+  string tool_name = 4;
+  SideEffectLevel level = 5;
+  string idempotency_key = 6;
+  string forward_args_json = 7;
+  string compensate_tool_name = 8;
+  map<string, string> compensate_arg_cel = 9;
+  string before_probe_tool_name = 10;
+  map<string, string> before_probe_arg_cel = 11;
+  string resource_id_extractor_cel = 12;
+  string lock_key = 13;
+  string workspace_dir = 14;
+  bool require_human_approval = 15;
+  string custom_mock_receipt_json = 16;
+  repeated string taint_tags = 17;
+}
+
+message ToolPreExecuteResponse {
+  PreExecuteDecision decision = 1;
+  int64 branch_id = 2;
+  string snapshot_hash = 3;
+  string mock_or_cached_result_json = 4;
+  string deny_reason = 5;
+}
+
+message ToolPostExecuteRequest {
+  string xid = 1;
+  int64 branch_id = 2;
+  string idempotency_key = 3;
+  bool execution_succeeded = 4;
+  string forward_result_json = 5;
+  string error_message = 6;
+  repeated string output_taint_tags = 7;
+}
+
+message ToolPostExecuteResponse {
+  bool recorded = 1;
+  bool trigger_immediate_rollback = 2;
+  string policy_violation_reason = 3;
+  string extracted_resource_id = 4;
+}
+
+message TransactionalSQLRequest {
+  string xid = 1;
+  string session_id = 2;
+  int32 step_index = 3;
+  string dsn_name = 4;
+  string sql_statement = 5;
+  repeated string bind_args_json = 6;
+  bool is_query = 7;
+}
+
+message TransactionalSQLResponse {
+  int64 branch_id = 1;
+  int64 rows_affected = 2;
+  int64 last_insert_id = 3;
+  string query_rows_json = 4;
+}
+
+message RegisterClaimRequest {
+  string xid = 1;
+  string session_id = 2;
+  int64 branch_id = 3;
+  string claim_id = 4;
+  string claim_type = 5;
+  repeated string bound_file_paths = 6;
+}
+
+message RegisterClaimResponse {
+  bool registered = 1;
+  map<string, string> captured_artifact_hashes = 2;
+}
+
+message CommitTransactionRequest {
+  string xid = 1;
+  string final_agent_response = 2;
+}
+
+message CommitTransactionResponse {
+  bool committed = 1;
+  bool awaiting_human_approval = 2;
+  repeated int64 pending_approval_branch_ids = 3;
+  bool auto_rolled_back = 4;
+  RewindMemoryPayload rewind_memory = 5;
+}
+
+message RollbackTransactionRequest {
+  string xid = 1;
+  string abort_reason = 2;
+  string failed_tool_name = 3;
+}
+
+message RollbackTransactionResponse {
+  bool rolled_back = 1;
+  RewindMemoryPayload rewind_memory = 2;
+}
+
+message RewindMemoryPayload {
+  string xid = 1;
+  int32 restore_to_message_index = 2;
+  string abort_reason = 3;
+  string failed_tool_name = 4;
+  repeated RevertedToolEntry reverted_tools = 5;
+  repeated string invalidated_resource_ids = 6;
+  repeated string invalidated_security_claims = 7;
+  string formatted_xml_prompt = 8;
+}
+
+message RevertedToolEntry {
+  int32 step_index = 1;
+  string tool_name = 2;
+  SideEffectLevel level = 3;
+  string reversion_action_summary = 4;
+}
+
+message SidecarCallbackCommand {
+  string command_id = 1;
+  string xid = 2;
+  int64 branch_id = 3;
+  string session_id = 4;
+  enum CommandType {
+    COMMAND_TYPE_UNSPECIFIED = 0;
+    COMMAND_TYPE_EXECUTE_BEFORE_PROBE = 1;
+    COMMAND_TYPE_EXECUTE_COMPENSATION = 2;
+    COMMAND_TYPE_EXECUTE_DEFERRED_CONFIRM = 3;
+  }
+  CommandType command_type = 5;
+  string target_function_name = 6;
+  string args_json = 7;
+  int32 timeout_ms = 8;
+}
+
+message WorkerCallbackResponse {
+  string worker_session_id = 1;
+  string command_id = 2;
+  string xid = 3;
+  int64 branch_id = 4;
+  bool success = 5;
+  string result_json = 6;
+  string error_message = 7;
+  bool retryable = 8;
+}
+
+message ListTransactionsRequest {
+  string status_filter = 1;
+}
+
+message TransactionSummary {
+  string xid = 1;
+  string session_id = 2;
+  string tx_name = 3;
+  string status = 4;
+  int64 started_at_ms = 5;
+  int32 branch_count = 6;
+}
+
+message ListTransactionsResponse {
+  repeated TransactionSummary transactions = 1;
+}
+
+message ResolveApprovalRequest {
+  string xid = 1;
+  int64 branch_id = 2;
+  bool approved = 3;
+  string approver = 4;
+  string comment = 5;
+}
+
+message ResolveApprovalResponse {
+  bool resolved = 1;
+  string current_tx_status = 2;
+}
+
+message ReplayDLQRequest {
+  string xid = 1;
+  int64 branch_id = 2;
+  string override_compensate_args_json = 3;
+}
+
+message ReplayDLQResponse {
+  bool replayed_successfully = 1;
+  string error_message = 2;
+}

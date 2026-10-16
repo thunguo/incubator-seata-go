@@ -1,0 +1,71 @@
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements. See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License. You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "seata-agent"
+version = "0.1.0"
+description = "Durable transaction safety and dual-state rollback for Python agents"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+dependencies = ["grpcio>=1.84,<2", "protobuf>=7.35.1,<8"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<10",
+    "pytest-asyncio>=1,<2",
+    "ruff>=0.14,<1",
+    "grpcio-tools>=1.84,<1.85",
+    "hatchling>=1.27,<2",
+    "build>=1.2,<2",
+    "pydantic>=2,<3",
+]
+langgraph = ["langgraph>=1.2.15,<2"]
+langchain = ["langchain>=1.4.6,<2", "langchain-openai>=1.7.2,<2"]
+pydantic-ai = ["pydantic-ai-slim>=2.56.0,<3"]
+mcp = ["mcp>=1,<2"]
+
+[project.scripts]
+seata-agent-daemon = "seata_agent.cli_bridge:run_daemon"
+seata-agent-ctl = "seata_agent.cli_bridge:run_ctl"
+
+[tool.hatch.build.hooks.custom]
+path = "hatch_build.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["seata_agent"]
+dev-mode-dirs = ["."]
+exclude = ["/seata_agent/bin/**", "**/__pycache__/**", "**/*.pyc"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/seata_agent", "/tests", "/examples", "/README.md", "/generate.sh"]
+exclude = ["/seata_agent/bin/**", "**/__pycache__/**", "**/*.pyc"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+faulthandler_timeout = 60
+markers = ["live_model: opt-in tests using a real model endpoint and local daemon"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+exclude = ["seata_agent/pb/agent_tx_pb2.py", "seata_agent/pb/agent_tx_pb2_grpc.py"]

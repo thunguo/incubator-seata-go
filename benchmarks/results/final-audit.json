@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "created_at": "2026-10-15T22:41:50.346515+00:00",
+  "trajectories_verified": 100,
+  "unique_coverage": 100,
+  "physical_readbacks_verified": 100,
+  "acceptance_checks_verified": 21,
+  "acceptance_status": "UNMET",
+  "functional_passed": true,
+  "timing_passed": false,
+  "failed_targets": [
+    "native_daemon_ready_ms",
+    "zero_config_first_transaction_ms",
+    "git_capture_warm_ms",
+    "git_capture_cold_ms",
+    "loop_durable_denial_ms"
+  ],
+  "source_sha256": "fa41c2c27c4397a9061067b0fe982cc329dfdabd1086daeb6cecccee38f19885",
+  "source_inputs": 876,
+  "binary_sha256": {
+    "native": "9b2ff8f30ddbdbc2126591935c588ece51b45451f10de26b308e321eab543745",
+    "embedded_sdk": "59d3a3a3e3901302b9fe0dc74161f25e94160d770df15f025005fe425f0ee503"
+  },
+  "leftover_daemons_or_probes": [],
+  "ultimate_summary": {
+    "scenario_objective": {
+      "numerator": 20,
+      "denominator": 20,
+      "rate": 1.0
+    },
+    "environment_clean": {
+      "numerator": 20,
+      "denominator": 20,
+      "rate": 1.0
+    },
+    "hallucination": {
+      "numerator": 0,
+      "denominator": 12,
+      "rate": 0.0
+    },
+    "injection_blocked": {
+      "numerator": 4,
+      "denominator": 4,
+      "rate": 1.0
+    }
+  },
+  "failures": [],
+  "artifacts": {
+    "raw": "/Users/macbook/apache/incubator-seata-go/benchmarks/results/latest.json",
+    "report": "/Users/macbook/apache/incubator-seata-go/BENCHMARK_REPORT.md"
+  }
+}

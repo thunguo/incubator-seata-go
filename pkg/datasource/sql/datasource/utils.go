@@ -47,6 +47,12 @@ func GetScanSlice(types []*sql.ColumnType) []interface{} {
 	scanSlice := make([]interface{}, 0, len(types))
 	for _, tpy := range types {
 		switch tpy.ScanType() {
+		case reflect.TypeOf(""), reflect.TypeOf(sql.NullString{}):
+			// pgx reports strings directly. Falling back to **interface{} leaves
+			// an extra pointer in rollback images and makes equal text compare
+			// dirty. NullString also preserves SQL NULL for nullable text.
+			scanVal := sql.NullString{}
+			scanSlice = append(scanSlice, &scanVal)
 		case ScanTypeFloat32:
 			scanVal := float32(0)
 			scanSlice = append(scanSlice, &scanVal)
@@ -87,7 +93,7 @@ func GetScanSlice(types []*sql.ColumnType) []interface{} {
 			scanVal := uint64(0)
 			scanSlice = append(scanSlice, &scanVal)
 		case ScanTypeRawBytes:
-			scanVal := ""
+			scanVal := sql.NullString{}
 			scanSlice = append(scanSlice, &scanVal)
 		case ScanTypeUnknown:
 			fallthrough

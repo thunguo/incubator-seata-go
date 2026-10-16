@@ -40,3 +40,14 @@ dist/
 .vscode
 .codecc
 vendor
+
+# Seata-Agent local build and runtime artifacts
+/bin/
+/sdks/python/build/
+/sdks/python/seata_agent/bin/
+/.seata-agent/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
