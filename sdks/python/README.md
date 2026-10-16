@@ -17,6 +17,12 @@ limitations under the License.
 
 # Seata-Agent Python SDK
 
+Seata Agent is a transaction runtime for AI agents that work with databases,
+files, and external APIs. It coordinates declared tool side effects, supports
+rollback and compensation, and rewinds conversation history after confirmed
+recovery. This SDK exposes those capabilities through `agent_tx` and adapters
+for LangChain, LangGraph, PydanticAI, and MCP.
+
 ```python
 from seata_agent import agent_tx, SideEffectLevel
 
@@ -158,7 +164,7 @@ that differ from the host and rejects `CGO_ENABLED=0`.
 
 ### Synchronous scripts
 
-Save the opening five-line example as `hello.py` and run `python hello.py` to
+Save the opening example as `hello.py` and run `python hello.py` to
 print `Hello, world`. `sync_transaction()` uses a dedicated background event
 loop. Inside the scope, call plain `def` tools and `agent_tx.sql` methods directly,
 without `await`. A normally completed synchronous scope closes its SDK transport.
