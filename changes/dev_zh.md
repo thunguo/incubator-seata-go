@@ -15,46 +15,46 @@
  limitations under the License.
  -->
 
-### 开发记录
+### Development notes
 
 
 ### dev version
 
-Seata-go 是一款开源的分布式事务解决方案，提供高性能和简单易用的分布式事务服务。
+Seata-go is an open-source distributed transaction solution providing high-performance, easy-to-use distributed transaction services.
 
-此版本更新如下：
+This version includes the following changes:
 
-### feature：
+### feature:
 
-- [[#123](https://github.com/apache/incubator-seata-go/pull/123)] 添加二阶段事务接口，以及dubbo集成
-- 支持全局事务中 autoCommit 语句的 XA 分支注册：每条 autoCommit 语句都作为一个完整的 XA 分支单独注册并 prepare（注意：N 条 autoCommit 语句会在 TC 侧产生 N 个分支）；带参数的语句（默认 go-sql-driver DSN 会返回 `driver.ErrSkip`）通过分支内 Prepare+Exec 回退执行，从而保证仍在分支内完成
-- 支持基于 pgx 驱动的 PostgreSQL XA
-- [[#1130](https://github.com/apache/incubator-seata-go/issues/1130)] 支持 AT 模式下 MySQL 多值 INSERT 的复合主键与混合主键场景
+- [[#123](https://github.com/apache/incubator-seata-go/pull/123)] Add a two-phase transaction API and Dubbo integration.
+- Support registering autoCommit statements as XA branches in global transactions: register and prepare each autoCommit statement separately as a complete XA branch (N autoCommit statements create N branches in TC). Parameterized statements, for which the default go-sql-driver DSN returns `driver.ErrSkip`, fall back to Prepare+Exec within the branch so execution still completes inside that branch.
+- Support PostgreSQL XA through the pgx driver.
+- [[#1130](https://github.com/apache/incubator-seata-go/issues/1130)] Support composite and mixed primary keys for MySQL multi-value INSERT in AT mode.
 
-### bugfix：
+### bugfix:
 
-- [[#904](https://github.com/apache/incubator-seata-go/issues/904)] 修复 XA autoCommit 下 `SELECT ... FOR UPDATE` 后紧接其他语句导致的 "busy buffer" / "driver: bad connection"：将分支提交（XA END + XA PREPARE）延迟到查询结果集关闭之后再执行
-- [[#130](https://github.com/apache/incubator-seata-go/pull/130)] 修复getty session自动关闭的bug
-- 修复 `loadbalance.Select()` 在 `load-balance.type` 配置为 `ConsistentHashLoadBalance` / `LeastActiveLoadBalance` 时静默回退为随机负载均衡的问题：两个策略均已实现且配置层已接受，仅分发 `switch` 缺少对应分支
-- [[#1073](https://github.com/apache/incubator-seata-go/issues/1073)] 修复上述两个策略在真正可达之后暴露出的问题：负载均衡 key 从整个 `RpcMessage` 而非其 body 中提取，导致一致性哈希把所有请求固定到同一台 TC；`rpc.Status.GetActive` / `GetTotal` 未用 `sync/atomic` 读取在途计数；首次选择时若还没有 session，哈希环会一直为空，且 key 越过最后一个虚拟节点时不会环绕到环首
+- [[#904](https://github.com/apache/incubator-seata-go/issues/904)] Fix "busy buffer" / "driver: bad connection" when another statement follows `SELECT ... FOR UPDATE` under XA autoCommit: defer branch commit (XA END + XA PREPARE) until the query rows are closed.
+- [[#130](https://github.com/apache/incubator-seata-go/pull/130)] Fix Getty sessions closing automatically.
+- Fix `loadbalance.Select()` silently falling back to random load balancing when `load-balance.type` is `ConsistentHashLoadBalance` / `LeastActiveLoadBalance`: both strategies were already implemented and accepted by configuration, but the dispatch `switch` lacked their cases.
+- [[#1073](https://github.com/apache/incubator-seata-go/issues/1073)] Fix issues exposed once these two strategies became reachable: extracting the load-balancing key from the whole `RpcMessage` instead of its body pinned all requests to one TC under consistent hashing; `rpc.Status.GetActive` / `GetTotal` read in-flight counters without `sync/atomic`; the hash ring remained empty if the first selection had no session, and keys beyond the last virtual node did not wrap to the start.
 
-### optimize：
+### optimize:
 
-- [[#125](https://github.com/apache/incubator-seata-go/pull/125)] 优化resourceManagerApi和tccResource功能
+- [[#125](https://github.com/apache/incubator-seata-go/pull/125)] Improve resourceManagerApi and tccResource functionality.
 
 ### test:
 
-- [[#xxx](https://github.com/apache/incubator-seata-go/pull/xxx)] 添加xxx的单元测试
+- [[#xxx](https://github.com/apache/incubator-seata-go/pull/xxx)] Add unit tests for xxx.
 
 
-### docs：
+### docs:
 
-  - [[#1179](https://github.com/apache/incubator-seata-go/issues/1179)] 修复 README 安装命令使用 `/v2` module 路径（`go get seata.apache.org/seata-go/v2@latest`），并修正失效的 release/issue/PR 模板链接
+  - [[#1179](https://github.com/apache/incubator-seata-go/issues/1179)] Fix the README installation command to use the `/v2` module path (`go get seata.apache.org/seata-go/v2@latest`) and correct broken release/issue/PR template links.
 
 ### contributors:
 
-非常感谢以下 contributors 的代码贡献。若有无意遗漏，请报告。
+Thank you to the following contributors for their code contributions. Please report any unintentional omissions.
 
 - [slievrly](https://github.com/slievrly)
 
-同时，我们收到了社区反馈的很多有价值的issue和建议，非常感谢大家。
+We also thank the community for its many valuable issues and suggestions.

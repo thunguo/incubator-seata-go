@@ -99,7 +99,7 @@ func WithGlobalTx(ctx context.Context, gc *GtxConfig, business CallbackWithCtx) 
 
 // begin a global transaction, it will obtain a xid and put into ctx from tc by tcp rpc.
 // it will to call two function beginNewGtx and useExistGtx
-// they do these operations on the transaction：
+// they do these operations on the transaction:
 // beginNewGtx:
 // start a new transaction, the previous transaction may be suspended or not exist
 // useExistGtx:

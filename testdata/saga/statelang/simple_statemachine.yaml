@@ -14,7 +14,7 @@
 # limitations under the License.
 
 Name: simpleTestStateMachine
-Comment: 测试状态机定义
+Comment: Test state machine definition
 StartState: FirstState
 Version: 0.0.1
 States:

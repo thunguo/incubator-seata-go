@@ -45,9 +45,9 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type ProductInfoClient interface {
-	// 添加商品
+	// Add a product.
 	AddProduct(ctx context.Context, in *Product, opts ...grpc.CallOption) (*ProductId, error)
-	// 获取商品
+	// Get a product.
 	GetProduct(ctx context.Context, in *ProductId, opts ...grpc.CallOption) (*Product, error)
 }
 
@@ -81,9 +81,9 @@ func (c *productInfoClient) GetProduct(ctx context.Context, in *ProductId, opts 
 // All implementations must embed UnimplementedProductInfoServer
 // for forward compatibility
 type ProductInfoServer interface {
-	// 添加商品
+	// Add a product.
 	AddProduct(context.Context, *Product) (*ProductId, error)
-	// 获取商品
+	// Get a product.
 	GetProduct(context.Context, *ProductId) (*Product, error)
 	mustEmbedUnimplementedProductInfoServer()
 }

@@ -26,7 +26,7 @@ import (
 )
 
 // MapToStruct some state can use this util to parse
-// TODO 性能测试，性能差的话，直接去解析，不使用反射
+// TODO: Benchmark performance; parse directly if reflection is too slow.
 func MapToStruct(stateName string, obj interface{}, stateMap map[string]interface{}) error {
 	objVal := reflect.ValueOf(obj)
 	if objVal.Kind() != reflect.Pointer {

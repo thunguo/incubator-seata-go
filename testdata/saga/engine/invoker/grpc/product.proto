@@ -22,7 +22,9 @@ option java_package = "io.grpc.examples.helloworld";
 option java_outer_classname = "HelloWorldProto";
 
 service ProductInfo {
+  // Add a product.
   rpc addProduct(Product) returns (ProductId);
+  // Get a product.
   rpc getProduct(ProductId) returns (Product);
 }
 

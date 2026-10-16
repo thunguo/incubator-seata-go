@@ -91,7 +91,7 @@ jobs:
                 break;
               }
               let i = remaining.lastIndexOf('\n', 500);
-              if (i < 150) i = remaining.lastIndexOf('。', 500);
+              if (i < 150) i = remaining.lastIndexOf(String.fromCodePoint(0x3002), 500);
               if (i < 150) i = remaining.lastIndexOf('. ', 500);
               if (i < 0 || i < 150) i = 500;
               else i++;

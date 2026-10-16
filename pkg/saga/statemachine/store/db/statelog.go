@@ -249,7 +249,7 @@ func (s *StateLogStore) RecordStateMachineFinished(ctx context.Context, machineI
 				machineInstance.SetCompensationStatus(statelang.UN)
 			}
 		} else {
-			// No compensation executed. If final status不是SU，则归一化为FA并清空补偿态。
+			// No compensation executed. If the final status is not SU, normalize it to FA and clear the compensation status.
 			if machineInstance.Status() != statelang.SU {
 				machineInstance.SetCompensationStatus("")
 				machineInstance.SetStatus(statelang.FA)

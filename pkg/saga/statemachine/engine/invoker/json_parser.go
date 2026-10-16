@@ -19,13 +19,13 @@ package invoker
 
 import "encoding/json"
 
-// JsonParser 抽象 JSON 序列化接口，便于后续替换实现
+// JsonParser abstracts JSON serialization so its implementation can be replaced.
 type JsonParser interface {
 	Marshal(v interface{}) ([]byte, error)
 	Unmarshal(data []byte, v interface{}) error
 }
 
-// DefaultJsonParser 默认使用标准库 json
+// DefaultJsonParser uses the standard library JSON implementation.
 type DefaultJsonParser struct{}
 
 func (p *DefaultJsonParser) Marshal(v interface{}) ([]byte, error) {

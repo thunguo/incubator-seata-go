@@ -209,7 +209,7 @@ States:
   ErrorHandler:
     Type: Fail
     ErrorCode: ORDER_PROCESSING_ERROR_V2
-    Message: v2版本：订单处理发生不可恢复错误
+    Message: "Version 2: An unrecoverable error occurred during order processing."
   FailState:
     Type: Fail
     ErrorCode: ORDER_CANCELLED

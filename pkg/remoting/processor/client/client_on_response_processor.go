@@ -106,7 +106,7 @@ func (f *clientOnResponseProcessor) handleGrpcOnResponse(rpcMessage message.RpcM
 		}
 		return nil
 	} else {
-		// 如果是请求消息，做处理逻辑
+		// Handle an individual response.
 		msgFuture := grpcRemotingClient.GetMessageFuture(rpcMessage.ID)
 		if msgFuture != nil {
 			grpcRemotingClient.NotifyRpcMessageResponse(rpcMessage)
@@ -138,7 +138,7 @@ func (f *clientOnResponseProcessor) handleSeataOnResponse(rpcMessage message.Rpc
 		}
 		return nil
 	} else {
-		// 如果是请求消息，做处理逻辑
+		// Handle an individual response.
 		msgFuture := gettyRemotingClient.GetMessageFuture(rpcMessage.ID)
 		if msgFuture != nil {
 			gettyRemotingClient.NotifyRpcMessageResponse(rpcMessage)

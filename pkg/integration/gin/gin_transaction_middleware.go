@@ -28,7 +28,7 @@ import (
 )
 
 // TransactionMiddleware filter gin invocation
-// NOTE: when use gin，must set gin.ContextWithFallback true when gin version >= 1.8.1
+// NOTE: when using gin, set gin.ContextWithFallback true when gin version >= 1.8.1
 func TransactionMiddleware() gin.HandlerFunc {
 	return func(ctx *gin.Context) {
 		xid := ctx.GetHeader(constant.XidKey)

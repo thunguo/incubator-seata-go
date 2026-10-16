@@ -18,7 +18,7 @@
 
 It is warmly welcomed if you have interest to hack on seata-go. First, we encourage this kind of willing very much. And here is a list of contributing guide for you.
 
-[[中文贡献文档](./CONTRIBUTING_CN.md)]
+[[Alternate contribution guide](./CONTRIBUTING_CN.md)]
 
 ## Topics
 
@@ -199,14 +199,14 @@ We choose GitHub as the primary place for seata-go to collaborate. So the latest
 
 ## Code Style
 
-Seata-go code style reference [uber-go/guide](https://github.com/uber-go/guide) 。
+Seata-go code style reference [uber-go/guide](https://github.com/uber-go/guide).
 
 
-### IDE Plugin Install（not necessary）
+### IDE Plugin Install(not necessary)
 
 *It is not necessary to install, if you want to find a problem when you are coding.*
 
-install go fmt 和 goimports plugin，detailed reference：https://github.com/golang/tools
+Install the go fmt and goimports plugins; see https://github.com/golang/tools for details.
 
 
 In a word, **ANY HELP IS CONTRIBUTION.**

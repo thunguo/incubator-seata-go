@@ -15,39 +15,39 @@
  limitations under the License.
 -->
 
-# Seata-go 快速开始
+# Seata-go quick start
 
-## 环境准备
+## Prerequisites
 
 - Go >= 1.20
 - Java >= 8
 - MySQL >= 8.0
 
-### 启动 Seata Server（二进制）
+### Start Seata Server from a binary distribution
 
-1. 从 Seata 官网的 [Seata-Server 版本历史](https://seata.apache.org/zh-cn/release-history/seata-server/) 页面下载二进制发行包并解压。
-2. 进入解压后的 Seata Server 目录。
-3. 使用 `file` 存储模式启动服务：
+1. Download and extract a binary distribution from the official [Seata Server release history](https://seata.apache.org/zh-cn/release-history/seata-server/).
+2. Change to the extracted Seata Server directory.
+3. Start the server in `file` storage mode:
 
 ```bash
 sh ./seata-server/bin/seata-server.sh -p 8091 -h 127.0.0.1 -m file
 ```
 
-> - `-p 8091`：指定 Seata Server 端口。
-> - `-h 127.0.0.1`：指定服务注册地址或对外暴露地址。
-> - `-m file`：使用 `file` 模式存储事务日志，适合本地快速开始。
+> - `-p 8091`: Sets the Seata Server port.
+> - `-h 127.0.0.1`: Sets the server's registration or advertised address.
+> - `-m file`: Stores transaction logs in `file` mode, suitable for a local quick start.
 
-4. 确认 Seata Server 成功启动并监听 `127.0.0.1:8091`。
+4. Confirm that Seata Server started successfully and is listening on `127.0.0.1:8091`.
 
-### 启动 Seata Server（Docker）
+### Start Seata Server with Docker
 
-1. 从 Docker Hub 官方仓库 [`apache/seata-server`](https://hub.docker.com/r/apache/seata-server) 拉取镜像：
+1. Pull the image from the official [`apache/seata-server`](https://hub.docker.com/r/apache/seata-server) repository on Docker Hub:
 
 ```bash
 docker pull apache/seata-server:<seata-version>
 ```
 
-2. 使用刚刚拉取的镜像启动容器：
+2. Start a container from the image:
 
 ```bash
 docker run --name seata-server \
@@ -56,7 +56,7 @@ docker run --name seata-server \
   apache/seata-server:<seata-version>
 ```
 
-> 如果本地 Docker 可用内存较小，启动时出现 `There is insufficient memory for the Java Runtime Environment to continue` 或 `Cannot allocate memory`，可以显式调低 JVM 堆大小，例如：
+> If Docker has limited memory and startup reports `There is insufficient memory for the Java Runtime Environment to continue` or `Cannot allocate memory`, explicitly lower the JVM heap size, for example:
 >
 > ```bash
 > docker run --name seata-server \
@@ -67,19 +67,19 @@ docker run --name seata-server \
 >   apache/seata-server:<seata-version>
 > ```
 >
-> 如需后台运行，可额外添加 `-d`。
+> Add `-d` to run the container in the background.
 
-3. 查看启动日志，确认服务已就绪：
+3. Check the startup logs to confirm that the server is ready:
 
 ```bash
 docker logs -f seata-server
 ```
 
-4. 确认客户端可以访问 `127.0.0.1:8091`。
+4. Confirm that the client can reach `127.0.0.1:8091`.
 
-如果后面需要将 Seata Server 切换到 Nacos 或其他注册中心，可对照 Seata Server 侧的 `registry.conf` 与 `application.yaml` 进行修改。
+To switch Seata Server to Nacos or another registry later, update its `registry.conf` or `application.yaml` as appropriate.
 
-如果你的 Seata Server 使用 Nacos 部署，Seata Server 1.4.x 的服务端配置通常写在 `registry.conf` 中，例如：
+For a Nacos deployment, Seata Server 1.4.x usually stores its server configuration in `registry.conf`, for example:
 
 ```hocon
 registry {
@@ -107,9 +107,9 @@ config {
 }
 ```
 
-> `registry.conf`：官方参数总表与 Nacos 配置中心示例：[参数配置](https://seata.apache.org/zh-cn/docs/user/configurations) · [Nacos 配置中心](https://seata.apache.org/zh-cn/docs/user/configuration/nacos/)
+> `registry.conf`: See the official parameter reference and Nacos configuration center example: [Parameter configuration](https://seata.apache.org/zh-cn/docs/user/configurations) · [Nacos configuration center](https://seata.apache.org/zh-cn/docs/user/configuration/nacos/)
 
-Seata Server 1.5.0 及以后在 Nacos 场景下通常使用 `application.yaml` 作为服务端配置文件：
+For Nacos deployments, Seata Server 1.5.0 and later usually use `application.yaml` for server configuration:
 
 ```yaml
 seata:
@@ -134,9 +134,9 @@ seata:
       password: ""
 ```
 
-> `application.yaml`：官方参数总表与 Nacos 注册中心示例：[参数配置](https://seata.apache.org/zh-cn/docs/user/configurations) · [Nacos 注册中心](https://seata.apache.org/zh-cn/docs/user/registry/nacos/)
+> `application.yaml`: See the official parameter reference and Nacos registry example: [Parameter configuration](https://seata.apache.org/zh-cn/docs/user/configurations) · [Nacos registry](https://seata.apache.org/zh-cn/docs/user/registry/nacos/)
 
-`seatago.yml` 是当前仓库的 Seata Go 客户端配置文件，用于调整客户端的注册中心、事务分组与服务地址。例如：
+`seatago.yml` is this repository's Seata Go client configuration file. It configures the client registry, transaction group, and service addresses. For example:
 
 ```yaml
 seata:
@@ -171,19 +171,19 @@ seata:
       enable: false
 ```
 
-配置结构与完整样例参考如下：
+See the configuration structure and complete example:
 
-- `seatago.yml`：[配置结构定义](../pkg/client/config.go) · [完整样例](../testdata/conf/seatago.yml)
+- `seatago.yml`: [Configuration structure](../pkg/client/config.go) · [Complete example](../testdata/conf/seatago.yml)
 
-## 快速集成
+## Quick integration
 
-安装依赖：
+Install the dependency:
 
 ```bash
 go get seata.apache.org/seata-go/v2@latest
 ```
 
-初始化 Seata 客户端：
+Initialize the Seata client:
 
 ```go
 package main
@@ -196,16 +196,16 @@ import (
 )
 
 func main() {
-	// 初始化 Seata 客户端
+	// Initialize the Seata client.
 	client.InitPath("./conf/seatago.yml")
-	// 或者先设置 SEATA_GO_CONFIG_PATH=/path/to/your/seatago.yml，再调用：
+	// Alternatively, set SEATA_GO_CONFIG_PATH=/path/to/your/seatago.yml first, then call:
 	// client.Init()
 
 	ctx := context.Background()
 
-	// 使用分布式事务
+	// Use a distributed transaction.
 	err := tm.WithGlobalTx(ctx, &tm.GtxConfig{Name: "my-tx"}, func(ctx context.Context) error {
-		// 业务逻辑
+		// Business logic.
 		return nil
 	})
 	if err != nil {
@@ -214,11 +214,11 @@ func main() {
 }
 ```
 
-## 示例场景
+## Example scenarios
 
-### AT 模式示例
+### AT mode example
 
-AT 模式通过 `tm.WithGlobalTx(...)` 包裹业务逻辑，并使用 `seata-at-mysql` 驱动接管数据库访问：
+AT mode wraps business logic in `tm.WithGlobalTx(...)` and uses the `seata-at-mysql` driver for database access:
 
 ```go
 import (
@@ -247,13 +247,13 @@ err = tm.WithGlobalTx(ctx, &tm.GtxConfig{Name: "create-order"}, func(ctx context
 })
 ```
 
-使用 AT 模式前，请确认业务库已经创建 [undo_log](../testdata/sql/undo_log.sql) 表。
+Before using AT mode, create the [undo_log](../testdata/sql/undo_log.sql) table in the business database.
 
-> 完整示例可参考：[AT 模式示例](https://github.com/apache/incubator-seata-go-samples/tree/main/at/basic)。
+> For a complete example, see the [AT mode example](https://github.com/apache/incubator-seata-go-samples/tree/main/at/basic).
 
-### TCC 模式示例
+### TCC mode example
 
-TCC 模式通过 `tcc.NewTCCServiceProxy(...)` 注册 Try/Confirm/Cancel 动作，再由 `tm.WithGlobalTx(...)` 串联全局事务：
+TCC mode registers Try/Confirm/Cancel actions through `tcc.NewTCCServiceProxy(...)` and coordinates the global transaction with `tm.WithGlobalTx(...)`:
 
 ```go
 proxy, err := tcc.NewTCCServiceProxy(&InventoryTCC{})
@@ -267,15 +267,15 @@ return tm.WithGlobalTx(ctx, &tm.GtxConfig{Name: "inventory-tcc"}, func(ctx conte
 })
 ```
 
-如果需要开启 fence，可在 `seatago.yml` 中设置 `seata.tcc.fence.enable: true`，并创建 `tcc_fence_log` 表。
+To enable fencing, set `seata.tcc.fence.enable: true` in `seatago.yml` and create the `tcc_fence_log` table.
 
-> 完整示例可参考：[TCC 模式示例](https://github.com/apache/incubator-seata-go-samples/tree/main/tcc/local)。
+> For a complete example, see the [TCC mode example](https://github.com/apache/incubator-seata-go-samples/tree/main/tcc/local).
 
-### XA 模式示例
+### XA mode example
 
-XA 模式的事务入口与 AT 相同。
+XA mode uses the same transaction entry point as AT mode.
 
-如果使用 MySQL XA，只需要将驱动切换为 `seata-xa-mysql`：
+For MySQL XA, switch the driver to `seata-xa-mysql`:
 
 ```go
 db, err := sql.Open(
@@ -284,7 +284,7 @@ db, err := sql.Open(
 )
 ```
 
-如果使用 PostgreSQL XA，可使用基于 pgx 的驱动 `seata-xa-postgres`：
+For PostgreSQL XA, use the pgx-based `seata-xa-postgres` driver:
 
 ```go
 db, err := sql.Open(
@@ -293,6 +293,6 @@ db, err := sql.Open(
 )
 ```
 
-> PostgreSQL XA 依赖 prepared transaction，使用前需要在 PostgreSQL 服务端开启 `max_prepared_transactions > 0`。
+> PostgreSQL XA relies on prepared transactions. Enable `max_prepared_transactions > 0` on the PostgreSQL server before use.
 
-> 完整示例可参考：[XA 模式示例](https://github.com/apache/incubator-seata-go-samples/tree/main/xa/basic)。
+> For a complete example, see the [XA mode example](https://github.com/apache/incubator-seata-go-samples/tree/main/xa/basic).

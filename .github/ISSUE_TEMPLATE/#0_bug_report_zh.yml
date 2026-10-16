@@ -1,55 +1,55 @@
-name: "🐞 Bug 报告"
-description: "提交 Bug 帮助我们改进"
+name: "🐞 Bug report"
+description: "Report a bug to help us improve"
 title: "[BUG] "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        ## 👋 感谢您的反馈！
+        ## 👋 Thank you for your feedback!
 
-        请填写以下信息帮助我们更好地理解和解决问题。
+        Complete the following information to help us understand and resolve the issue.
 
   - type: checkboxes
     id: duplicate-check
     attributes:
-      label: "✅ 验证清单"
-      description: "请确认您已经完成以下操作："
+      label: "✅ Checklist"
+      description: "Please confirm that you have completed the following:"
       options:
-        - label: "🔍 我已经搜索过 [现有 Issues](https://github.com/apache/incubator-seata-go/issues)，确信这不是重复问题"
+        - label: "🔍 I have searched the [existing issues](https://github.com/apache/incubator-seata-go/issues) and confirmed that this is not a duplicate"
           required: true
-        - label: "🛠️ 我愿意自己处理这个议题"
+        - label: "🛠️ I am willing to work on this issue"
           required: false
 
   - type: markdown
     attributes:
       value: |
         ---
-        ## 🔧 环境信息
+        ## 🔧 Environment information
 
   - type: input
     id: go-version
     attributes:
-      label: "🚀 Go 版本"
-      description: "请提供您使用的 Go 版本"
-      placeholder: "例如：1.23.0"
+      label: "🚀 Go version"
+      description: "Provide the Go version you are using"
+      placeholder: "For example: 1.23.0"
     validations:
       required: true
 
   - type: input
     id: seata-go-version
     attributes:
-      label: "📦 Seata-go 版本"
-      description: "请提供您使用的 seata-go 版本"
-      placeholder: "例如：v1.2.0"
+      label: "📦 Seata-go version"
+      description: "Provide the seata-go version you are using"
+      placeholder: "For example: v1.2.0"
     validations:
       required: true
 
   - type: dropdown
     id: platform
     attributes:
-      label: "💾 操作系统"
-      description: "您使用的操作系统平台"
+      label: "💾 Operating system"
+      description: "The operating system you are using"
       options:
         - "🪟 Windows"
         - "🍎 macOS"
@@ -61,64 +61,64 @@ body:
     attributes:
       value: |
         ---
-        ## 🐛 问题详情
+        ## 🐛 Issue details
 
   - type: textarea
     id: bug-description
     attributes:
-      label: "📝 Bug 描述"
-      description: "请清晰简洁地描述您遇到的问题"
+      label: "📝 Bug description"
+      description: "Describe the problem clearly and concisely"
       placeholder: |
-        请详细描述您遇到的 bug，包括：
-        • 具体的问题现象
-        • 错误信息（如有）
-        • 影响范围
+        Describe the bug in detail, including:
+        • The specific symptoms
+        • Error messages, if any
+        • The scope of the impact
     validations:
       required: true
 
   - type: textarea
     id: reproduction-steps
     attributes:
-      label: "🔄 重现步骤"
-      description: "请提供详细的步骤来重现这个问题"
+      label: "🔄 Steps to reproduce"
+      description: "Provide detailed steps to reproduce the issue"
       placeholder: |
-        请按顺序列出重现步骤：
-        1. 第一步...
-        2. 第二步...
-        3. 第三步...
-        4. 看到错误
+        List the reproduction steps in order:
+        1. First step...
+        2. Second step...
+        3. Third step...
+        4. Observe the error
 
-        💡 如果可能，请提供 GitHub 仓库链接或最小重现代码
+        💡 If possible, provide a GitHub repository link or minimal reproduction code
     validations:
       required: true
 
   - type: textarea
     id: expected-behavior
     attributes:
-      label: "✅ 预期行为"
-      description: "请描述您期望应该发生什么"
-      placeholder: "详细描述正确的行为应该是什么样的..."
+      label: "✅ Expected behavior"
+      description: "Describe what you expected to happen"
+      placeholder: "Describe the correct behavior in detail..."
     validations:
       required: true
 
   - type: textarea
     id: actual-behavior
     attributes:
-      label: "❌ 实际行为"
-      description: "请描述实际发生了什么"
+      label: "❌ Actual behavior"
+      description: "Describe what actually happened"
       placeholder: |
-        详细描述实际发生的情况，包括：
-        • 错误消息
-        • 异常堆栈
-        • 日志输出
+        Describe what actually happened in detail, including:
+        • Error messages
+        • Exception stack traces
+        • Log output
     validations:
       required: true
 
   - type: textarea
     id: possible-solution
     attributes:
-      label: "💡 可能的解决方案"
-      description: "如果您对解决这个问题有想法，请在此分享"
-      placeholder: "分享您的想法、建议或已尝试的解决方案..."
+      label: "💡 Possible solution"
+      description: "Share any ideas you have for resolving the issue"
+      placeholder: "Share your ideas, suggestions, or solutions you have already tried..."
     validations:
       required: false

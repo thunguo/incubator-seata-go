@@ -88,7 +88,7 @@ func GetStateMachineObject1(format string) *statemachine.StateMachineObject {
 
 	return &statemachine.StateMachineObject{
 		Name:       "simpleChoiceTestStateMachine",
-		Comment:    "带条件分支的测试状态机定义",
+		Comment:    "Test state machine definition with conditional branches",
 		StartState: "FirstState",
 		Version:    "0.0.1",
 		States: map[string]interface{}{
@@ -152,7 +152,7 @@ func GetStateMachineObject2(format string) *statemachine.StateMachineObject {
 
 	return &statemachine.StateMachineObject{
 		Name:       "simpleTestStateMachine",
-		Comment:    "测试状态机定义",
+		Comment:    "Test state machine definition",
 		StartState: "FirstState",
 		Version:    "0.0.1",
 		States: map[string]interface{}{

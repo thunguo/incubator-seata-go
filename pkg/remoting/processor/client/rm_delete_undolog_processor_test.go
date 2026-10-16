@@ -316,18 +316,18 @@ func BenchmarkProcess_NonAT(b *testing.B) {
 
 func TestBatchDeleteByLogCreated_CustomBatchSize(t *testing.T) {
 	original := undo.UndoConfig.DeleteBatchSize
-	undo.UndoConfig.DeleteBatchSize = 2 // 小批次，方便验证循环
+	undo.UndoConfig.DeleteBatchSize = 2 // Use a small batch to verify the loop.
 	defer func() { undo.UndoConfig.DeleteBatchSize = original }()
 
 	db, mock, err := sqlmock.New()
 	assert.NoError(t, err)
 	defer db.Close()
 
-	// 第一批删了 2 行（等于 batchSize），继续
+	// The first batch deletes 2 rows (equal to batchSize), so continue.
 	mock.ExpectExec("DELETE FROM undo_log WHERE log_created <= ?").
 		WithArgs(sqlmock.AnyArg()).
 		WillReturnResult(sqlmock.NewResult(0, 2))
-	// 第二批删了 1 行（小于 batchSize），退出
+	// The second batch deletes 1 row (less than batchSize), so stop.
 	mock.ExpectExec("DELETE FROM undo_log WHERE log_created <= ?").
 		WithArgs(sqlmock.AnyArg()).
 		WillReturnResult(sqlmock.NewResult(0, 1))

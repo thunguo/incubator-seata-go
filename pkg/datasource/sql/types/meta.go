@@ -75,7 +75,7 @@ type IndexMeta struct {
 	// Table
 	Table string
 	Name  string
-	// todo 待删除
+	// TODO: Remove this field.
 	ColumnName string
 	NonUnique  bool
 	// IType

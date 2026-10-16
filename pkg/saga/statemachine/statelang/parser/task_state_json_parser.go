@@ -175,7 +175,7 @@ func (a *AbstractTaskStateParser) parseRetries(stateName string, retryInterfaces
 		retryMap, ok := retryInterface.(map[string]interface{})
 		if !ok {
 
-			return nil, errors.New("State [" + stateName + "] " + "Retry illegal， require map[string]interface{}")
+			return nil, errors.New("State [" + stateName + "] " + "Retry illegal, require map[string]interface{}")
 		}
 		retry := &state.RetryImpl{}
 		exceptions, err := a.GetSliceOrDefault(stateName, retryMap, "Exceptions", nil)

@@ -1,36 +1,36 @@
-name: "❓ 问题咨询"
-description: "提出关于项目的疑问"
+name: "❓ Question"
+description: "Ask a question about the project"
 title: "[QUESTION] "
 labels: ["question"]
 body:
   - type: markdown
     attributes:
       value: |
-        ## 🤔 问题咨询
+        ## 🤔 Question
         
-        我们很乐意帮助您解答关于 Seata-go 的问题！
+        We are happy to help answer your questions about Seata-go!
 
   - type: checkboxes
     id: verification
     attributes:
-      label: "✅ 验证清单"
-      description: "请确认您已经完成以下操作："
+      label: "✅ Checklist"
+      description: "Please confirm that you have completed the following:"
       options:
-        - label: "🔍 我已经搜索过 [现有 Issues](https://github.com/apache/incubator-seata-go/issues)，确信这不是重复问题"
+        - label: "🔍 I have searched the [existing issues](https://github.com/apache/incubator-seata-go/issues) and confirmed that this is not a duplicate"
           required: true
 
   - type: markdown
     attributes:
       value: |
         ---
-        ## 🔧 环境信息（可选）
+        ## 🔧 Environment information (optional)
 
   - type: input
     id: seata-go-version
     attributes:
-      label: "📦 Seata-go 版本"
-      description: "请提供您使用的 seata-go 版本"
-      placeholder: "例如：v1.2.0"
+      label: "📦 Seata-go version"
+      description: "Provide the seata-go version you are using"
+      placeholder: "For example: v1.2.0"
     validations:
       required: false
 
@@ -38,43 +38,43 @@ body:
     attributes:
       value: |
         ---
-        ## ❓ 问题详情
+        ## ❓ Issue details
 
   - type: textarea
     id: question
     attributes:
-      label: "💬 您的问题"
-      description: "请详细描述您想了解的问题"
+      label: "💬 Your question"
+      description: "Describe what you would like to know in detail"
       placeholder: |
-        请详细描述您的问题，包括：
-        • 具体想了解什么？
-        • 遇到了什么困惑？
-        • 期望得到什么样的帮助？
+        Describe your question in detail, including:
+        • What specifically would you like to know?
+        • What is unclear to you?
+        • What kind of help do you need?
     validations:
       required: true
 
   - type: textarea
     id: context
     attributes:
-      label: "📚 背景信息"
-      description: "添加任何可能帮助我们回答您问题的上下文"
+      label: "📚 Background information"
+      description: "Add any context that could help us answer your question"
       placeholder: |
-        提供相关背景信息：
-        • 您在做什么项目？
-        • 为什么需要了解这个问题？
-        • 您已经尝试过什么？
+        Provide relevant background information:
+        • What project are you working on?
+        • Why do you need this information?
+        • What have you already tried?
     validations:
       required: false
 
   - type: textarea
     id: related-resources
     attributes:
-      label: "🔗 相关资源"
-      description: "链接到任何相关文档、代码或资源"
+      label: "🔗 Related resources"
+      description: "Link to any relevant documentation, code, or resources"
       placeholder: |
-        分享相关链接或资源：
-        • 相关文档链接
-        • 代码仓库或片段
-        • 参考资料
+        Share relevant links or resources:
+        • Links to related documentation
+        • Code repositories or snippets
+        • References
     validations:
       required: false

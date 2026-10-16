@@ -222,7 +222,7 @@ func TestSeataError_SpecialCharacters(t *testing.T) {
 	specialMsgs := []string{
 		"message with\nnewline",
 		"message with\ttab",
-		"message with 中文字符",
+		"message with café naïve",
 		"message with emoji 🚀",
 		"message with \"quotes\"",
 		"message with 'single quotes'",

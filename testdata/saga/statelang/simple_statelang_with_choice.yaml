@@ -14,7 +14,7 @@
 # limitations under the License.
 
 Name: simpleChoiceTestStateMachine
-Comment: 带条件分支的测试状态机定义
+Comment: Test state machine definition with conditional branches
 StartState: FirstState
 Version: 0.0.1
 States:

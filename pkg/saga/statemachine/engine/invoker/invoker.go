@@ -36,14 +36,14 @@ type ServiceInvoker interface {
 	Close(ctx context.Context) error
 }
 
-// ScriptInvoker 脚本调用器接口
+// ScriptInvoker defines the script invocation interface.
 type ScriptInvoker interface {
 	Type() string
 	Invoke(ctx context.Context, script string, params map[string]interface{}) (interface{}, error)
 	Close(ctx context.Context) error
 }
 
-// ScriptInvokerManager 脚本调用器管理器
+// ScriptInvokerManager manages script invokers.
 type ScriptInvokerManager interface {
 	GetInvoker(scriptType string) (ScriptInvoker, error)
 	RegisterInvoker(invoker ScriptInvoker) error

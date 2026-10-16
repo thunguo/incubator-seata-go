@@ -346,7 +346,7 @@ func TestScanRows_ContextCancellation(t *testing.T) {
 	mockRows := newMockDriverRows([]string{"id"}, [][]driver.Value{{int64(1)}})
 	scanRows := NewScanRows(mockRows)
 
-	// 使用 channel 来确保清理完成
+	// Use a channel to wait for cleanup to finish.
 	done := make(chan struct{})
 	scanRows.releaseConn = func(error) {
 		close(done)
