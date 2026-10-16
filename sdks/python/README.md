@@ -19,8 +19,11 @@ limitations under the License.
 
 ```python
 from seata_agent import agent_tx, SideEffectLevel
+
 @agent_tx.tool(level=SideEffectLevel.L0_READ_ONLY)
-def hello(name: str) -> str: return f"Hello, {name}"
+def hello(name: str) -> str:
+    return f"Hello, {name}"
+
 with agent_tx.sync_transaction(context_messages=[]):
     print(hello("world"))
 ```
